@@ -1,25 +1,88 @@
 # Progress Tracker
 
-This file tracks the current position in the 45-day English grammar progression.
-Each scheduled run should read the **Last completed day** below and generate the next day's lesson.
+This file tracks the current position in the English grammar progression.
+Cycle 1 (기본 과정, 45 days) is complete. **Cycle 2 (고급 과정, 45 days) is in progress.**
+Each scheduled run should read the **Last completed day** below (cycle 2 numbering) and generate the next day's lesson.
 
-- **Last completed day:** 45
-- **Last run date:** 2026-09-17
-- **Next day to generate:** none — the 45-day cycle is complete
-- **Stage:** Advanced (Days 31–45)
+- **Current cycle:** 2 — Advanced (고급)
+- **Last completed day:** 1
+- **Last run date:** 2026-12-25
+- **Next day to generate:** 2
+- **Stage:** Part 1 — 품사와 문장 성분 심화 (Days 1–9)
 
 ## Conventions
-- **Branch naming:** each day's lesson is pushed to its own branch named `DayN` (e.g. `Day1`, `Day2`, `Day3`, ...) instead of the default session branch.
-- **Branch scope:** each `DayN` branch contains only that day's lesson file (not previous days' files).
+- **Branch naming:** each cycle 2 lesson is pushed to its own branch named `Adv-DayN` (e.g. `Adv-Day1`, `Adv-Day2`, ...) instead of the default session branch. The `DayN` branches hold cycle 1 lessons and must not be overwritten.
+- **Lesson file:** `lessons/advanced/day-NN.md` (two-digit day number).
+- **Branch scope:** each branch starts from `main` and contains only that day's lesson file (not previous days' files).
+- **Difficulty:** advanced throughout, aimed at difficult TOEIC Part 5/6 items. Do not re-teach the basics from cycle 1; focus on exceptions, traps and distinctions between similar structures.
 - **Language:** lesson explanations (topic intro, grammar notes) are written in Korean (한글). Example sentences stay in English with Korean translations.
 - **This file (`PROGRESS.md` on `main`):** kept up to date after every day's lesson so a fresh session — regardless of which branch it's assigned — can find the current progress from `main`.
 
-## Stage Map
-- Days 1–15: Fundamentals — parts of speech, basic sentence structure, present/past/future tense, subject-verb agreement
-- Days 16–30: Intermediate — modal verbs, conditional sentences, passive voice, relative clauses, articles
-- Days 31–45: Advanced — subjunctive mood, complex sentence patterns, phrasal verbs, advanced tenses, stylistic grammar
+## Cycle 2 Curriculum (고급 과정)
 
-## Lesson Log
+### Part 1. 품사와 문장 성분 심화 (Days 1–9)
+- Day 1: 품사 심화: 어미에 속지 않는 품사 판별
+- Day 2: 문장 구조 심화: 긴 주어와 진짜 동사 찾기
+- Day 3: 자동사 vs 타동사: 전치사 유무 함정
+- Day 4: 4·5형식 동사와 수동태 전환
+- Day 5: 수 일치 심화: 수식어구·도치·상관접속사
+- Day 6: 명사 심화: 복합명사와 가산/불가산 의미 변화
+- Day 7: 대명사 심화: 재귀대명사·those·one/other/another
+- Day 8: 한정사와 수량 표현 심화
+- Day 9: 형용사·부사 심화: 어순과 혼동 부사
+
+### Part 2. 시제·태·법 심화 (Days 10–19)
+- Day 10: 시제 심화: 시간·조건 부사절과 미래 표현
+- Day 11: 현재완료 vs 과거 vs 과거완료
+- Day 12: 미래완료와 완료진행 시제
+- Day 13: 시제 일치와 그 예외
+- Day 14: 수동태 심화: 완료·진행·조동사 수동태
+- Day 15: 수동태 + 전치사/to부정사 관용 표현
+- Day 16: 조동사 심화: 추측·의무·후회의 뉘앙스
+- Day 17: 당위의 that절: 제안·요구 동사와 동사원형
+- Day 18: 가정법 종합: 과거·과거완료·혼합
+- Day 19: 가정법 도치와 if 대체 표현 (provided, unless, otherwise)
+
+### Part 3. 준동사 심화 (Days 20–25)
+- Day 20: to부정사 심화: 의미상 주어·완료·수동
+- Day 21: 동명사 심화: 의미상 주어·완료·수동
+- Day 22: 동명사 vs to부정사: 의미가 달라지는 동사
+- Day 23: 분사 심화: 감정동사와 굳어진 분사형 형용사
+- Day 24: 분사구문 심화: 완료·수동·부정
+- Day 25: with 분사구문과 독립분사구문
+
+### Part 4. 연결어와 절 심화 (Days 26–35)
+- Day 26: 전치사 vs 접속사 vs 접속부사
+- Day 27: 전치사 심화: 의미가 겹치는 전치사 구분
+- Day 28: 구전치사와 분사형 전치사 (regarding, given, pending)
+- Day 29: 등위·상관접속사와 고난도 병렬
+- Day 30: 명사절 심화: that vs what, whether vs if
+- Day 31: 부사절 심화: 양보·목적·결과·조건
+- Day 32: 관계대명사 심화: 전치사+관계대명사·수량+of which
+- Day 33: 관계부사와 제한적/계속적 용법
+- Day 34: 복합관계사와 의문사 구분
+- Day 35: 관계절 축약과 후치 수식
+
+### Part 5. 특수 구문 심화 (Days 36–40)
+- Day 36: 비교 구문 심화: 배수·비교급 강조·관용 표현
+- Day 37: 최상급 심화와 원급·비교급을 이용한 최상급 의미
+- Day 38: 부정어·보어·전치사구 도치
+- Day 39: 강조와 생략·대용 (do, so, such)
+- Day 40: it 구문 종합: 가주어·가목적어·강조
+
+### Part 6. 연어와 실전 종합 (Days 41–45)
+- Day 41: 비즈니스 구동사와 동사+전치사 연어
+- Day 42: 형용사+전치사 및 명사+전치사 연어
+- Day 43: Part 6 문맥 문법: 시제·지시어·연결어
+- Day 44: 문장 삽입과 담화 흐름
+- Day 45: 고난도 종합 실전 모의고사
+
+## Cycle 2 Lesson Log (고급 과정)
+| Day | 주제 | 설명 | Branch |
+|-----|-------|------|--------|
+| 1 | 품사 심화 | approval, timely처럼 어미가 함정인 단어의 품사를 자리와 의미로 판별하는 법 | `Adv-Day1` |
+
+## Cycle 1 Lesson Log (기본 과정, 완료 2026-09-17)
 | Day | 주제 | 설명 | Branch |
 |-----|-------|------|--------|
 | 1 | 품사 | 명사·동사·형용사 등 영어 8대 품사와 문장 속 역할 정리 | `Day1` |
