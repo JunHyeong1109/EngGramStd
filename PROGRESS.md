@@ -16,6 +16,16 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
 - **Branch scope:** each branch starts from `main` and contains only that day's lesson file (not previous days' files).
 - **Difficulty:** advanced throughout, aimed at difficult TOEIC Part 5/6 items. Do not re-teach the basics from cycle 1; focus on exceptions, traps and distinctions between similar structures.
 - **README index:** after each lesson, add a row for it to the 고급 과정 table in `README.md` on `main`, linking to the lesson file on its branch.
+- **Lesson length (user request, 2026-12-26):** from Advanced Day 2 onward, each lesson holds about **3 hours** of study on that day's curriculum topic. Keep the curriculum below unchanged and go deeper within the topic. This takes precedence over any smaller example or practice counts in the scheduled prompt. Use `lessons/advanced/day-02.md` on `Adv-Day02` as the template:
+  1. study plan with time per step, and a diagnostic test (8 items)
+  2. core explanation with tables, about 6 in-depth sections with examples, 5 main examples, 4 exam tips
+  3. sentence analysis drill (12 sentences)
+  4. Part 5 set (30 items, answers spread evenly over A–D) with explanations and a table mapping question types to theory sections
+  5. Part 6 set (2 passages, 8 items, each with one sentence-insertion item)
+  6. fill-in-the-blank (5) and error correction (6)
+  7. sentence combining (4) and Korean-to-English writing (6)
+  8. vocabulary (30 words with collocations) and a review checklist
+  Check that every item has exactly one correct answer, or note accepted alternatives.
 - **Language:** lesson explanations (topic intro, grammar notes) are written in Korean (한글). Example sentences stay in English with Korean translations. From Advanced Day 2 onward, **every** English example sentence needs a Korean translation, including those in tables, tips and practice items. For practice items, put the translation inside the collapsed answer block so it does not give the answer away.
 - **This file (`PROGRESS.md` on `main`):** kept up to date after every day's lesson so a fresh session — regardless of which branch it's assigned — can find the current progress from `main`.
 
