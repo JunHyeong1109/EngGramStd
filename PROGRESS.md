@@ -11,10 +11,11 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
 - **Stage:** Part 1 — 품사와 문장 성분 심화 (Days 1–9)
 
 ## Conventions
-- **Branch naming:** each cycle 2 lesson is pushed to its own branch named `Adv-DayN` (e.g. `Adv-Day1`, `Adv-Day2`, ...) instead of the default session branch. The `DayN` branches hold cycle 1 lessons and must not be overwritten.
+- **Branch naming:** each cycle 2 lesson is pushed to its own branch named `Adv-DayNN`, with a two-digit, zero-padded day number so branches sort in order (e.g. `Adv-Day01`, `Adv-Day02`, ...) instead of the default session branch. The `DayNN` branches (`Day01`–`Day45`) hold cycle 1 lessons and must not be overwritten.
 - **Lesson file:** `lessons/advanced/day-NN.md` (two-digit day number).
 - **Branch scope:** each branch starts from `main` and contains only that day's lesson file (not previous days' files).
 - **Difficulty:** advanced throughout, aimed at difficult TOEIC Part 5/6 items. Do not re-teach the basics from cycle 1; focus on exceptions, traps and distinctions between similar structures.
+- **README index:** after each lesson, add a row for it to the 고급 과정 table in `README.md` on `main`, linking to the lesson file on its branch.
 - **Language:** lesson explanations (topic intro, grammar notes) are written in Korean (한글). Example sentences stay in English with Korean translations.
 - **This file (`PROGRESS.md` on `main`):** kept up to date after every day's lesson so a fresh session — regardless of which branch it's assigned — can find the current progress from `main`.
 
@@ -80,21 +81,21 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
 ## Cycle 2 Lesson Log (고급 과정)
 | Day | 주제 | 설명 | Branch |
 |-----|-------|------|--------|
-| 1 | 품사 심화 | approval, timely처럼 어미가 함정인 단어의 품사를 자리와 의미로 판별하는 법 | `Adv-Day1` |
-| 2 | 문장 구조 심화 | 수식어로 길어진 주어의 경계를 찾고 준동사·생략된 관계절과 본동사를 구별하는 법 | `Adv-Day2` |
+| 1 | 품사 심화 | approval, timely처럼 어미가 함정인 단어의 품사를 자리와 의미로 판별하는 법 | `Adv-Day01` |
+| 2 | 문장 구조 심화 | 수식어로 길어진 주어의 경계를 찾고 준동사·생략된 관계절과 본동사를 구별하는 법 | `Adv-Day02` |
 
 ## Cycle 1 Lesson Log (기본 과정, 완료 2026-09-17)
 | Day | 주제 | 설명 | Branch |
 |-----|-------|------|--------|
-| 1 | 품사 | 명사·동사·형용사 등 영어 8대 품사와 문장 속 역할 정리 | `Day1` |
-| 2 | 기본 문장 구조 | 주어+동사를 중심으로 한 영어 문장의 5형식 기본 골격 | `Day2` |
-| 3 | 현재시제 | 현재의 사실·습관·상태를 나타내는 단순현재/현재진행 용법 | `Day3` |
-| 4 | 과거시제 | 이미 끝난 과거의 동작·사건을 나타내는 단순과거/과거진행 용법 | `Day4` |
-| 5 | 미래시제 | will/be going to 등으로 미래의 일을 표현하는 방법 | `Day5` |
-| 6 | 주어-동사 수 일치 | 주어의 단수·복수에 따라 동사 형태를 맞추는 규칙 | `Day6` |
-| 7 | 형용사 vs 부사 | 명사를 꾸미는 형용사와 동사·형용사를 꾸미는 부사의 구분 | `Day7` |
-| 8 | 인칭대명사의 격 | 주격·목적격·소유격 등 대명사가 문장 위치에 따라 바뀌는 형태 | `Day8` |
-| 9 | 현재완료시제 | have/has + p.p.로 과거와 현재를 연결하는 완료시제 용법 | `Day9` |
+| 1 | 품사 | 명사·동사·형용사 등 영어 8대 품사와 문장 속 역할 정리 | `Day01` |
+| 2 | 기본 문장 구조 | 주어+동사를 중심으로 한 영어 문장의 5형식 기본 골격 | `Day02` |
+| 3 | 현재시제 | 현재의 사실·습관·상태를 나타내는 단순현재/현재진행 용법 | `Day03` |
+| 4 | 과거시제 | 이미 끝난 과거의 동작·사건을 나타내는 단순과거/과거진행 용법 | `Day04` |
+| 5 | 미래시제 | will/be going to 등으로 미래의 일을 표현하는 방법 | `Day05` |
+| 6 | 주어-동사 수 일치 | 주어의 단수·복수에 따라 동사 형태를 맞추는 규칙 | `Day06` |
+| 7 | 형용사 vs 부사 | 명사를 꾸미는 형용사와 동사·형용사를 꾸미는 부사의 구분 | `Day07` |
+| 8 | 인칭대명사의 격 | 주격·목적격·소유격 등 대명사가 문장 위치에 따라 바뀌는 형태 | `Day08` |
+| 9 | 현재완료시제 | have/has + p.p.로 과거와 현재를 연결하는 완료시제 용법 | `Day09` |
 | 10 | 가산/불가산 명사와 수량 표현 | 셀 수 있는/없는 명사 구분과 many, much, some 등 수량 표현 | `Day10` |
 | 11 | 비교급과 최상급 | 형용사·부사의 -er/-est, more/most 비교 표현 규칙 | `Day11` |
 | 12 | 시간·장소·방향 전치사 | in, on, at, to, for 등 시간·장소·방향을 나타내는 전치사 용법 | `Day12` |
