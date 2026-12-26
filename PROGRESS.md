@@ -26,6 +26,7 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
   7. sentence combining (4) and Korean-to-English writing (6)
   8. vocabulary (30 words with collocations) and a review checklist
   Check that every item has exactly one correct answer, or note accepted alternatives.
+- **Cycle 1 lessons:** `Day01`–`Day45` were expanded to the same three-hour format on 2026-12-26 at the user's request. They need no further generation.
 - **Language:** lesson explanations (topic intro, grammar notes) are written in Korean (한글). Example sentences stay in English with Korean translations. In all advanced lessons, **every** English example sentence needs a Korean translation, including those in tables, tips and practice items. For practice items, put the translation inside the collapsed answer block so it does not give the answer away.
 - **This file (`PROGRESS.md` on `main`):** kept up to date after every day's lesson so a fresh session — regardless of which branch it's assigned — can find the current progress from `main`.
 
