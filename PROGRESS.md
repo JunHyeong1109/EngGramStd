@@ -5,9 +5,9 @@ Cycle 1 (기본 과정, 45 days) is complete. **Cycle 2 (고급 과정, 45 days)
 Each scheduled run should read the **Last completed day** below (cycle 2 numbering) and generate the next day's lesson.
 
 - **Current cycle:** 2 — Advanced (고급)
-- **Last completed day:** 1
-- **Last run date:** 2026-12-25
-- **Next day to generate:** 2
+- **Last completed day:** 2
+- **Last run date:** 2026-12-26
+- **Next day to generate:** 3
 - **Stage:** Part 1 — 품사와 문장 성분 심화 (Days 1–9)
 
 ## Conventions
@@ -81,6 +81,7 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
 | Day | 주제 | 설명 | Branch |
 |-----|-------|------|--------|
 | 1 | 품사 심화 | approval, timely처럼 어미가 함정인 단어의 품사를 자리와 의미로 판별하는 법 | `Adv-Day1` |
+| 2 | 문장 구조 심화 | 수식어로 길어진 주어의 경계를 찾고 준동사·생략된 관계절과 본동사를 구별하는 법 | `Adv-Day2` |
 
 ## Cycle 1 Lesson Log (기본 과정, 완료 2026-09-17)
 | Day | 주제 | 설명 | Branch |
