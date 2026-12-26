@@ -16,7 +16,7 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
 - **Branch scope:** each branch starts from `main` and contains only that day's lesson file (not previous days' files).
 - **Difficulty:** advanced throughout, aimed at difficult TOEIC Part 5/6 items. Do not re-teach the basics from cycle 1; focus on exceptions, traps and distinctions between similar structures.
 - **README index:** after each lesson, add a row for it to the 고급 과정 table in `README.md` on `main`, linking to the lesson file on its branch.
-- **Language:** lesson explanations (topic intro, grammar notes) are written in Korean (한글). Example sentences stay in English with Korean translations.
+- **Language:** lesson explanations (topic intro, grammar notes) are written in Korean (한글). Example sentences stay in English with Korean translations. From Advanced Day 2 onward, **every** English example sentence needs a Korean translation, including those in tables, tips and practice items. For practice items, put the translation inside the collapsed answer block so it does not give the answer away.
 - **This file (`PROGRESS.md` on `main`):** kept up to date after every day's lesson so a fresh session — regardless of which branch it's assigned — can find the current progress from `main`.
 
 ## Cycle 2 Curriculum (고급 과정)
