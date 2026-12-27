@@ -9,6 +9,7 @@ Day 1-45 English Grammar Study
 |:-:|:--|:--|
 | 01 | [품사 심화](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day01/lessons/advanced/day-01.md) | approval, timely처럼 어미가 함정인 단어의 품사를 자리와 의미로 판별하는 법 |
 | 02 | [문장 구조 심화](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day02/lessons/advanced/day-02.md) | 수식어로 길어진 주어의 경계를 찾고 준동사·생략된 관계절과 본동사를 구별하는 법 |
+| 03 | [자동사 vs 타동사](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day03/lessons/advanced/day-03.md) | discuss, comply with처럼 전치사 유무가 함정인 동사를 빈칸 뒤 구조와 의미로 판별하는 법 |
 
 ## 📘 기본 과정 (1회차, 완료)
 
