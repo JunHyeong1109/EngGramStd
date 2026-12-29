@@ -17,6 +17,7 @@ Day 1-45 English Grammar Study
 | 단어표 | 설명 |
 |:--|:--|
 | [자동사·타동사 단어 모음](https://github.com/JunHyeong1109/EngGramStd/blob/Vocab-Verbs/vocabulary/intransitive-transitive-verbs.md) | 자동사와 타동사 116개 항목을 유형별로 정리한 예문·해석 단어장과 확인 문제 |
+| [불규칙 동사 단어 모음](https://github.com/JunHyeong1109/EngGramStd/blob/Vocab-Irregular-Verbs/vocabulary/irregular-verbs.md) | 불규칙 동사 118개를 변화 유형별로 정리한 예문·해석 단어장과 확인 문제 |
 
 ## 📘 기본 과정 (1회차, 완료)
 
