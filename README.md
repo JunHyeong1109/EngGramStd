@@ -12,6 +12,12 @@ Day 1-45 English Grammar Study
 | 03 | [자동사 vs 타동사](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day03/lessons/advanced/day-03.md) | discuss, comply with처럼 전치사 유무가 함정인 동사를 빈칸 뒤 구조와 의미로 판별하는 법 |
 | 04 | [4·5형식 동사와 수동태](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day04/lessons/advanced/day-04.md) | provide, make처럼 동사마다 다른 목적어·보어 구조와 수동태 뒤에 남는 말의 형태를 판별하는 법 |
 
+## 📗 단어표
+
+| 단어표 | 설명 |
+|:--|:--|
+| [자동사·타동사 단어 모음](https://github.com/JunHyeong1109/EngGramStd/blob/Vocab-Verbs/vocabulary/intransitive-transitive-verbs.md) | 자동사와 타동사 116개 항목을 유형별로 정리한 예문·해석 단어장과 확인 문제 |
+
 ## 📘 기본 과정 (1회차, 완료)
 
 | Day | 주제 | 설명 |
