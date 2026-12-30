@@ -67,13 +67,13 @@ function parse(text) {
   const D = { names: {} };
   for (const k of [1, 2, 3, 4, 5, 6, 7, 8]) D.names[k] = name(k);
   const simple = k => {
-    const { front, ans, after } = split(body(k)), f = numbered(front); let answers, note;
+    const { front, ans, after } = split(body(k)), f = numbered(front); let answers, note, raw;
     if (/^\|/m.test(ans)) {
       const rows = ans.split('\n').filter(l => l[0] === '|').map(cells);
       answers = rows.slice(2).map(r => `<dl>${r.slice(1).map((c, i) => `<dt>${inl(rows[0][i + 1])}</dt><dd>${inl(c)}</dd>`).join('')}</dl>`);
       note = ans.split('\n').filter(l => l[0] !== '|').join('\n');
-    } else { const a = numbered(ans); answers = a.items.map(md); note = a.post; }
-    return [{ title: '', pre: f.pre, items: f.items, answers, note: [note, after].join('\n\n') }];
+    } else { const a = numbered(ans); raw = a.items; answers = a.items.map(md); note = a.post; }
+    return [{ title: '', pre: f.pre, items: f.items, answers, raw, note: [note, after].join('\n\n') }];
   };
   D[1] = simple(1); D[3] = simple(3);
   D[2] = secs.slice(at(2), at(3)).map((s, i) => '## ' + (i ? s : s.replace(/2단계\. /, ''))).join('\n');
@@ -265,8 +265,25 @@ async function review() {
   view.innerHTML = `<div class="w step">${list.map((y, i) => { const d = y.x.id; return `<details data-day="${d}" ${i ? '' : 'open'}><summary><b>${nm(d)}. ${esc(y.x.title)}</b> <span>${y.ns.length}문제</span></summary><div class="tools"><button data-again="${d}">틀린 문제 다시 풀기</button></div><div class="read">${y.ns.map(n => quiz(d, 5, Ls[i].q5[n - 1]).replaceAll('id="', `id="${d}`)).join('')}</div></details>`; }).join('')}</div>`;
 }
 
+// ---------- step 1: tap a choice (or the word itself when the task is to find the verb) ----------
+const word = w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+function diagData(L, i) {
+  const q = L[1][0].items[i], a = L[1][0].raw[i], right = a.match(/^\*\*(.+?)\*\*/)?.[1], m = q.match(/\(([^()]+? \/ [^()]+?)\)/), e = a.replace(/^\*\*.+?\*\*(?: —)? ?/, '');
+  if (m) { const o = m[1].split(' / ').map(x => x.trim()); return o.includes(right) ? { q: q.replace(m[0], '______'), o, right, e } : null; }
+  const w = q.split(' '); return w.filter(x => word(x) === right).length === 1 ? { w, right, e } : null;
+}
+function diag(d, L, i) {
+  const n = i + 1, x = diagData(L, i); if (!x) return item(d, 1, 0, i, L[1][0].items[i], L[1][0].answers[i]);
+  const v = get(d, 'a1_' + n), cls = t => !v ? '' : t === x.right ? 'good' : t === v ? 'wrong' : '';
+  const b = (t, show, k) => `<button id="d${n}_${k}" data-diag="${n}:${esc(t)}" aria-pressed="${v === t}" ${v ? 'disabled' : ''} class="${cls(t)}">${esc(show)}${cls(t) === 'good' ? ' ✓' : cls(t) === 'wrong' ? ' ✗' : ''}</button>`;
+  return `<li id="i1_${n}"><div class="q"><b>${n}.</b><div lang="en" class="${x.w ? 'pickw' : ''}">${x.w ? x.w.map((t, k) => { const c = word(t); return c ? b(c, t, k) : esc(t); }).join(' ') : `<p>${inl(x.q)}</p>`}</div></div><div class="in">${x.o ? `<div class="self" lang="en">${x.o.map((t, k) => b(t, t, k)).join('')}</div>` : ''}${v ? `<div class="ans ${v === x.right ? 'good' : 'wrong'}" role="status"><p class="verdict">${v === x.right ? '정답입니다' : `오답입니다. 정답은 ${esc(x.right)}`}</p>${md(x.e)}</div>` : ''}</div></li>`;
+}
+function diagTop(d, L) {
+  const n = L[1][0].items.length, a = L[1][0].items.map((_, i) => [get(d, 'a1_' + (i + 1)), diagData(L, i)?.right]).filter(x => x[0]);
+  return a.length ? `<span><b>${a.filter(x => x[0] === x[1]).length}개 정답</b> / ${a.length}개 풀이 (전체 ${n}문제)</span><button data-diagreset>처음부터 다시</button>` : '<span>답을 누르면 바로 채점되고 해설이 나옵니다.</span>';
+}
 const FN = {
-  1: (d, L) => exercise(d, 1, L[1]),
+  1: (d, L) => `${md(L[1][0].pre)}<div class="tools" id="dtop">${diagTop(d, L)}</div><ol class="ex">${L[1][0].items.map((_, i) => diag(d, L, i)).join('')}</ol><div class="notes">${md(L[1][0].note)}</div>`,
   2: (d, L) => { const h = md(L[2]).replace(/<h3>/g, () => '<h3 data-h>'); return `<div class="tools"><button data-mask aria-pressed="false">해석 가리기</button></div><div class="toc" aria-label="이론 목차"></div><div class="read" id="theory">${h}</div>`; },
   3: (d, L) => exercise(d, 3, L[3]),
   4: (d, L) => `<div id="p5top">${p5top(d, L)}</div><div class="two"><div id="qs">${L.q5.map(q => quiz(d, 5, q)).join('')}</div><aside>${omr(d, X[d].key5)}</aside></div>`,
@@ -345,7 +362,11 @@ document.addEventListener('click', e => {
     const on = !!get(d, 'f_' + s.flag); b.textContent = on ? '▲' : '△'; b.setAttribute('aria-pressed', on); return;
   }
   if (!cur) return; const { d, k, L } = cur;
-  if (s.pick) {
+  if (s.diag) {
+    const i = s.diag.indexOf(':'), n = +s.diag.slice(0, i); put(d, 'a1_' + n, s.diag.slice(i + 1));
+    swap('#i1_' + n, diag(d, L, n - 1)); $('#dtop').innerHTML = diagTop(d, L);
+  } else if ('diagreset' in s) { if (sure(b)) { L[1][0].items.forEach((_, i) => { if (get(d, 'a1_' + (i + 1))) put(d, 'a1_' + (i + 1), null); }); route(false); } }
+  else if (s.pick) {
     const [p, n, c] = s.pick.split('_'); const id = `a${p}_${n}`;
     put(d, id, testing(d) && p === '5' && get(d, id) === c ? null : c);
     if (p === '5') { swap('#q5_' + n, quiz(d, 5, L.q5[n - 1]), `#o5_${n}${c}`); refresh5(); }

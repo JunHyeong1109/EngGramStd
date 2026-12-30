@@ -27,6 +27,7 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
   8. vocabulary (30 words with collocations) and a review checklist
   Check that every item has exactly one correct answer, or note accepted alternatives.
 - **Study site (user request, 2026-12-30):** https://junhyeong1109.github.io/EngGramStd/ is where the user studies, so a lesson is finished only when it is on the site. The site is served by GitHub Pages from the root of `main`: `index.html`, `app.js`, and the lesson data in `data/`. After pushing the lesson branch and updating this file and `README.md`:
+  0. In the diagnostic test, write each item with its choices as `(a / b)` and start each answer with the correct choice in bold, spelled exactly like the choice. The site turns them into buttons.
   1. On `main`, run `git fetch origin --prune`, then `python3 scripts/build_site.py`. It copies every lesson into `data/` and rebuilds `data/lessons.json`.
   2. Check that `data/adv-NN.txt` exists and that the `adv-NN` entry in `data/lessons.json` has `key5` and `key6`.
   3. Commit the changed `data/` files to `main` and push. Do not change `index.html` or `app.js`, and do not edit files in `data/` by hand.
