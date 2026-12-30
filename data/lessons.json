@@ -4,7 +4,7 @@
 {"id": "adv-03", "n": 3, "part": "Part 1. 품사와 문장 성분 심화", "title": "자동사 vs 타동사: 전치사 유무 함정", "desc": "discuss, comply with처럼 전치사 유무가 함정인 동사를 빈칸 뒤 구조와 의미로 판별하는 법", "key5": "BCDACBADCDCBADBDABCACCBBCDDBAA", "key6": "CABDDACB"},
 {"id": "adv-04", "n": 4, "part": "Part 1. 품사와 문장 성분 심화", "title": "4·5형식 동사와 수동태 전환", "desc": "provide, make처럼 동사마다 다른 목적어·보어 구조와 수동태 뒤에 남는 말의 형태를 판별하는 법", "key5": "BDACBADCCADBACDBACDBCADBCADCBA", "key6": "ADBCDBCA"},
 {"id": "adv-05", "n": 5, "part": "Part 1. 품사와 문장 성분 심화", "title": "수 일치 심화: 수식어구·도치·상관접속사", "desc": "수식어구·도치·상관접속사 문장에서 동사의 수를 결정하는 단어를 찾아 단수·복수를 판별하는 법", "key5": "CADBACBDCABDACBDCADBACBDADBCCA", "key6": "DBACCABD"},
-{"id": "adv-06", "n": 6, "part": "Part 1. 품사와 문장 성분 심화", "title": "명사 심화: 복합명사와 가산/불가산 의미 변화"},
+{"id": "adv-06", "n": 6, "part": "Part 1. 품사와 문장 성분 심화", "title": "명사 심화: 복합명사와 가산/불가산 의미 변화", "desc": "safety regulations 같은 복합명사의 형태와 permit/permission, experience처럼 가산/불가산에 따라 달라지는 명사를 판별하는 법", "key5": "CADBBCADCBDABCDACBADBCDABDCADB", "key6": "BDACDABC"},
 {"id": "adv-07", "n": 7, "part": "Part 1. 품사와 문장 성분 심화", "title": "대명사 심화: 재귀대명사·those·one/other/another"},
 {"id": "adv-08", "n": 8, "part": "Part 1. 품사와 문장 성분 심화", "title": "한정사와 수량 표현 심화"},
 {"id": "adv-09", "n": 9, "part": "Part 1. 품사와 문장 성분 심화", "title": "형용사·부사 심화: 어순과 혼동 부사"},

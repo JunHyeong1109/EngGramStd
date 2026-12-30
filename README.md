@@ -14,6 +14,7 @@ Day 1-45 English Grammar Study
 | 03 | [자동사 vs 타동사](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day03/lessons/advanced/day-03.md) | discuss, comply with처럼 전치사 유무가 함정인 동사를 빈칸 뒤 구조와 의미로 판별하는 법 |
 | 04 | [4·5형식 동사와 수동태](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day04/lessons/advanced/day-04.md) | provide, make처럼 동사마다 다른 목적어·보어 구조와 수동태 뒤에 남는 말의 형태를 판별하는 법 |
 | 05 | [수 일치 심화](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day05/lessons/advanced/day-05.md) | 수식어구·도치·상관접속사 문장에서 동사의 수를 결정하는 단어를 찾아 단수·복수를 판별하는 법 |
+| 06 | [명사 심화](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day06/lessons/advanced/day-06.md) | safety regulations 같은 복합명사의 형태와 permit/permission, experience처럼 가산/불가산에 따라 달라지는 명사를 판별하는 법 |
 
 ## 📗 단어표
 
