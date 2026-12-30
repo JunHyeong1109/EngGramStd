@@ -5,7 +5,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const pad = n => String(n).padStart(2, '0');
 const bare = s => s.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '').trim();
 const BL = '<span class="blank" role="img" aria-label="빈칸"></span>';
-const inl = s => esc(bare(s)).replace(/_{5,}/g, BL).replace(/`(.+?)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, (m, t, u) => { const a = u.match(/blob\/Adv-Day(\d\d)\//); return a ? `<a href="#adv-${a[1]}">${t}</a>` : `<a href="${u}">${t}</a>`; });
+// Keep -ify, V-ing, e-mail and '~와' in one piece at the end of a line.
+const glue = s => /\]\(http/.test(s) ? s : s.replace(/[A-Za-z]*(?:-[A-Za-z]+)+/g, w => w.length > 24 ? w : `<span class="nb">${w}</span>`).replace(/~(?=[가-힣])/g, '~\u2060');
+const inl = s => glue(esc(bare(s))).replace(/_{5,}/g, BL).replace(/`(.+?)`/g, (m, c) => `<code${c.replace(/<[^>]+>/g, '').length <= 24 ? ' class="nb"' : ''}>${c}</code>`).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, (m, t, u) => { const a = u.match(/blob\/Adv-Day(\d\d)\//); return a ? `<a href="#adv-${a[1]}">${t}</a>` : `<a href="${u}">${t}</a>`; });
 const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
 
 // Small Markdown renderer for the lesson files (headings, lists, tables, quotes).
