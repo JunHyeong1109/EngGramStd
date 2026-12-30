@@ -193,7 +193,7 @@ function lessonRow(x) { const d = x.id, s = score(d, 5, x.key5), c = doneN(d); r
 function home() {
   const x = current(), d = x.id, fresh = !ST[d], o = open(), B = o.filter(y => y.id[0] === 'b'), A = o.filter(y => y.id[0] === 'a'), fin = L => L.filter(y => doneN(y.id) === 8).length;
   head.innerHTML = `<div class="hero"><div><h1>영문법 학습장</h1><p style="margin-top:14px"><b>${nm(d)}. ${esc(x.title)}</b></p><p>${esc(x.desc)}</p><a class="btn" href="#${d}-${nextStep(d)}">${fresh ? '공부 시작하기' : '이어서 공부하기'}</a></div>${omr(d, x.key5)}</div>`;
-  const w = Object.entries(DECK).map(([k, v]) => row(k, v.n, v.t, v.d, `${v.n}개 단어`)).join('');
+  const w = row('words', 234, '단어장', '자동사·타동사와 불규칙 동사를 유형별로 골라 외웁니다.', '234개 단어');
   view.innerHTML = `<section class="pad"><div class="w"><h2>무엇을 공부할까요?</h2><div class="days">${row('basic', 45, '기본 과정', '품사부터 전치사 + 동명사까지 45일 동안 기초 문법을 다집니다.', `${fin(B)}/${B.length}일 완료`, fin(B) / B.length)}${row('adv', A.length, '고급 과정', `고난도 TOEIC 문법을 다룹니다. 최신 레슨은 Day ${A.at(-1).n} ${A.at(-1).title}입니다.`, `${fin(A)}/${A.length}일 완료`, fin(A) / A.length)}${w}</div></div></section>`;
 }
 function course(c) {
@@ -203,37 +203,44 @@ function course(c) {
 }
 
 // ---------- verb lists ----------
-const DECK = { verbs: { n: 116, t: '자동사·타동사 단어장', d: '전치사를 붙이는 동사와 붙이지 않는 동사를 유형별로 외웁니다.' }, irregular: { n: 118, t: '불규칙 동사 단어장', d: '과거형과 과거분사를 유형별로 외웁니다.' } };
+const DECK = { verbs: { n: 116, t: '자동사·타동사', d: '전치사를 붙이는 동사와 붙이지 않는 동사를 유형별로 외웁니다.' }, irregular: { n: 118, t: '불규칙 동사', d: '과거형과 과거분사를 유형별로 외웁니다.' } };
 function parseWords(text) {
-  const W = [], notes = []; let quiz = null, intro = '';
+  const W = [], notes = [], cats = []; let quiz = null, intro = '';
   for (const s of text.split(/^## /m).slice(1)) {
     const t = s.split('\n')[0], body = s.slice(s.indexOf('\n') + 1);
     if (/확인 문제/.test(t)) { const { front, ans } = split(body); quiz = { q: numbered(front).items, a: numbered(ans).items }; continue; }
     if (!/^\| # /m.test(body)) { notes.push('### ' + t + '\n' + body); continue; }
-    let h = null, g = t.replace(/^\d+\. /, ''), sub = '';
+    let h = null, g = t.replace(/^\d+\. /, ''), sub = ''; cats.push(g);
     for (const l of body.split('\n')) {
       if (l.startsWith('### ')) sub = l.slice(4);
       else if (/^\| # /.test(l)) h = cells(l);
       else if (/^\| \d/.test(l)) {
         const c = cells(l), at = k => { const i = h.findIndex(x => x === k); return i < 0 ? '' : c[i]; }, m = c[1].match(/^\*\*(.+?)\*\*(.*)$/), used = ['#', '뜻', '해석'], ex = h.map((x, i) => /예문$/.test(x) ? [x.replace(/ ?예문$/, ''), c[i], c[i + 1]] : 0).filter(Boolean);
-        W.push({ n: +c[0], w: m[1], m: at('뜻') || m[2].trim() || '자동사와 타동사로 모두 쓰는 동사', f: h.map((x, i) => i > 1 && !used.includes(x) && !/예문$/.test(x) ? [x, c[i]] : 0).filter(Boolean), ex, g: sub ? `${g}: ${sub}` : g });
+        W.push({ n: +c[0], w: m[1], m: at('뜻') || m[2].trim() || '자동사와 타동사로 모두 쓰는 동사', f: h.map((x, i) => i > 1 && !used.includes(x) && !/예문$/.test(x) ? [x, c[i]] : 0).filter(Boolean), ex, c: cats.length, g: sub ? `${g}: ${sub}` : g });
       } else if (l[0] === '>') notes.push(`### ${g}\n${l}`);
     }
   }
-  return { W, notes: notes.join('\n\n'), quiz };
+  return { W, cats, notes: notes.join('\n\n'), quiz };
 }
 const TAB = { '': '단어', cards: '카드', quiz: '확인 문제', notes: '정리' };
 const wordRow = v => `<div data-s="${esc((v.w + ' ' + v.m).toLowerCase())}"><b lang="en">${esc(v.w)}</b><div class="m"><p>${v.f?.length ? `<strong>${v.f.map(x => inl(x[1])).join(' – ')}</strong> ` : ''}${inl(v.m)}</p>${v.p ? `<small>${inl(v.p)}</small>` : ''}${(v.ex || []).map(x => `<small>${x[0] ? `<b class="kind">${esc(x[0])}</b> ` : ''}<span lang="en">${inl(x[1])}</span><br>${inl(x[2])}</small>`).join('<br>')}</div></div>`;
-function deckView(d, tab, L) {
-  head.innerHTML = `<div class="dayhead"><h1>${DECK[d].t}</h1><p>${DECK[d].d}</p></div>`;
-  const nav = `<nav class="steps" aria-label="단어장 메뉴"><div class="w">${Object.entries(TAB).map(([k, t]) => `<a href="#${d}${k && '-' + k}" ${k === tab ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</div></nav>`;
+async function wordsHome() {
+  const ks = Object.keys(DECK), Ls = await Promise.all(ks.map(lesson)); if (location.hash !== '#words') return;
+  head.innerHTML = `<div class="dayhead"><h1>단어장</h1><p>공부할 유형을 고르면 그 단어만 모아 목록과 카드로 볼 수 있습니다.</p></div>`;
+  view.innerHTML = `<div class="w step">${ks.map((d, i) => `<section class="deck"><h2>${DECK[d].t}</h2><p>${DECK[d].d}</p><div class="cats"><a href="#${d}"><b>전체 보기</b><span>${DECK[d].n}개</span></a>${Ls[i].cats.map((c, j) => `<a href="#${d}-g${j + 1}"><b>${inl(c)}</b><span>${Ls[i].W.filter(v => v.c === j + 1).length}개</span></a>`).join('')}<a href="#${d}-quiz"><b>확인 문제</b><span>${Ls[i].quiz.q.length}문제</span></a></div></section>`).join('')}</div>`;
+}
+function deckView(d, tab, L, g = 0) {
+  const W = g ? L.W.filter(v => v.c === g) : L.W, base = g ? `${d}-g${g}` : d, both = tab === '' || tab === 'cards';
+  head.innerHTML = `<div class="dayhead"><a class="back" href="#words">← 단어장 목록</a><h1>${DECK[d].t}</h1><p>${DECK[d].d}</p></div>`;
+  const nav = `<nav class="steps" aria-label="단어장 메뉴"><div class="w">${Object.entries(TAB).map(([k, t]) => `<a href="#${k === '' || k === 'cards' ? base : d}${k && '-' + k}" ${k === tab ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</div></nav>`;
   let b;
   if (tab === 'cards') b = '<div id="cards"></div>';
   else if (tab === 'notes') b = `<div class="read">${md(L.notes)}</div>`;
   else if (tab === 'quiz') b = `<p>괄호 안에서 알맞은 것을 고르세요.</p><div class="read">${L.quiz.q.map((q, i) => pair(d, q, L.quiz.a[i], i + 1)).join('')}</div><div class="tools"><button data-clearpairs>처음부터 다시</button></div>`;
-  else b = `<input id="find" type="search" aria-label="단어 찾기" placeholder="단어나 뜻으로 찾기" style="max-width:420px"><div class="tools"><button data-vmask aria-pressed="false">뜻 가리기</button></div><div id="voc">${[...new Set(L.W.map(v => v.g))].map(g => `<div class="grp"><h3>${inl(g)}</h3><div class="voc">${L.W.filter(v => v.g === g).map(v => wordRow(v)).join('')}</div></div>`).join('')}</div>`;
-  view.innerHTML = nav + `<div class="w step">${b}</div>`;
-  if (tab === 'cards') startCards(d, L.W);
+  else b = `<input id="find" type="search" aria-label="단어 찾기" placeholder="단어나 뜻으로 찾기" style="max-width:420px"><div class="tools"><button data-vmask aria-pressed="false">뜻 가리기</button></div><div id="voc">${[...new Set(W.map(v => v.g))].map(g => `<div class="grp"><h3>${inl(g)}</h3><div class="voc">${W.filter(v => v.g === g).map(v => wordRow(v)).join('')}</div></div>`).join('')}</div>`;
+  const pick = both ? `<label class="cat">유형<select id="cat"><option value="${d}">전체 (${L.W.length}개)</option>${L.cats.map((c, i) => `<option value="${d}-g${i + 1}" ${g === i + 1 ? 'selected' : ''}>${esc(c)} (${L.W.filter(v => v.c === i + 1).length}개)</option>`).join('')}</select></label>` : '';
+  view.innerHTML = nav + `<div class="w step">${pick}${b}</div>`;
+  if (tab === 'cards') startCards(d, W);
 }
 function pair(d, q, a, n) {
   const m = q.match(/\((.+?) \/ (.+?)\)/), right = a.match(/^\*\*(.+?)\*\*/)[1], v = get(d, 'p_' + n);
@@ -344,7 +351,7 @@ function dayView(d, k, L) {
 let goQ = 0, seq = 0;
 async function route(scroll = true) {
   if (!LS.length) return;
-  const h = location.hash.slice(1), m = h.match(/^((?:basic|adv)-\d\d)(?:-([1-8]))?$/), w = h.match(/^(verbs|irregular)(?:-(cards|quiz|notes))?$/), my = ++seq, sec = '#' + (h.split('-')[0] || 'home');
+  const h = location.hash.slice(1), m = h.match(/^((?:basic|adv)-\d\d)(?:-([1-8]))?$/), w = h.match(/^(verbs|irregular)(?:-g(\d))?(?:-(cards|quiz|notes))?$/), my = ++seq, sec = w ? '#words' : '#' + (h.split('-')[0] || 'home');
   document.querySelectorAll('.top nav a').forEach(a => a.getAttribute('href') === sec ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   cur = null; C = null;
   try {
@@ -352,8 +359,8 @@ async function route(scroll = true) {
       const d = m[1], k = +(m[2] || nextStep(d)), L = await lesson(d);
       if (my !== seq) return; cur = { d, k, L }; dayView(d, k, L);
     } else if (w) {
-      const L = await lesson(w[1]); if (my !== seq) return; cur = { d: w[1], k: w[2] || '', L }; deckView(w[1], w[2] || '', L);
-    } else if (h === 'review') await review(); else if (h === 'basic' || h === 'adv') course(h); else home();
+      const L = await lesson(w[1]); if (my !== seq) return; const g = +w[2] <= L.cats.length ? +w[2] : 0; cur = { d: w[1], k: w[3] || '', L }; deckView(w[1], w[3] || '', L, g);
+    } else if (h === 'review') await review(); else if (h === 'words') await wordsHome(); else if (h === 'basic' || h === 'adv') course(h); else home();
   } catch (e) { if (my === seq) view.innerHTML = '<div class="w step"><h2>레슨을 불러오지 못했습니다</h2><p>인터넷 연결을 확인하고 다시 시도해 주세요.</p><button data-retry>다시 시도</button></div>'; console.error(e); return; }
   if (goQ && cur?.k === 4) { const n = goQ; goQ = 0; $('#q5_' + n)?.scrollIntoView(); } else if (scroll) { goQ = 0; scrollTo(0, 0); }
 }
@@ -403,7 +410,7 @@ document.addEventListener('click', e => {
   else if ('turn' in s) { C.back = true; card(); }
   else if ('next' in s) { C.i++; C.back = false; C.typed = null; card(); }
   else if (s.mode) { MODE = s.mode; try { localStorage.setItem('grammar-card-mode', MODE); } catch {} C.back = false; C.typed = null; card(); }
-  else if ('cards' in s) startCards(d, L.voc || L.W);
+  else if ('cards' in s) startCards(d, C ? C.all : L.voc);
   else if (s.pair) { const i = s.pair.indexOf(':'), n = +s.pair.slice(0, i); put(d, 'p_' + n, s.pair.slice(i + 1)); swap('#p' + n, pair(d, L.quiz.q[n - 1], L.quiz.a[n - 1], n)); }
   else if ('clearpairs' in s) { if (sure(b)) { L.quiz.q.forEach((q, i) => put(d, 'p_' + (i + 1), null)); route(); } }
   else if ('mask' in s || 'vmask' in s) {
@@ -417,7 +424,7 @@ document.addEventListener('click', e => {
   else if ('done' in s) { put(d, 'done_' + k, 1); location.hash = k < 8 ? `${d}-${k + 1}` : d.split('-')[0]; }
 });
 document.addEventListener('input', e => { if (cur && 'text' in e.target.dataset) put(cur.d, e.target.id, e.target.value); });
-document.addEventListener('change', e => { if (cur && e.target.dataset.chk) put(cur.d, 'c_' + e.target.dataset.chk, e.target.checked ? 1 : null); });
+document.addEventListener('change', e => { if (e.target.id === 'cat') { location.hash = e.target.value + (cur.k && '-' + cur.k); return; } if (cur && e.target.dataset.chk) put(cur.d, 'c_' + e.target.dataset.chk, e.target.checked ? 1 : null); });
 document.addEventListener('submit', e => { if (e.target.id === 'wf') { e.preventDefault(); const q = asks(C.d, C.list[C.i]); C.typed = q.map((_, k) => $('#w' + k).value); if (q.every((x, k) => right(x, C.typed[k]))) C.ok++; C.back = true; card(); } });
 document.addEventListener('input', e => {
   if (e.target.id !== 'find') return; const q = e.target.value.trim().toLowerCase();
