@@ -4,7 +4,8 @@ const $ = s => document.querySelector(s), view = $('#view'), head = $('#head');
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad = n => String(n).padStart(2, '0');
 const bare = s => s.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu, '').trim();
-const inl = s => esc(bare(s)).replace(/`(.+?)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, (m, t, u) => { const a = u.match(/blob\/Adv-Day(\d\d)\//); return a ? `<a href="#adv-${a[1]}">${t}</a>` : `<a href="${u}">${t}</a>`; });
+const BL = '<span class="blank" role="img" aria-label="빈칸"></span>';
+const inl = s => esc(bare(s)).replace(/_{5,}/g, BL).replace(/`(.+?)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, (m, t, u) => { const a = u.match(/blob\/Adv-Day(\d\d)\//); return a ? `<a href="#adv-${a[1]}">${t}</a>` : `<a href="${u}">${t}</a>`; });
 const cells = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
 
 // Small Markdown renderer for the lesson files (headings, lists, tables, quotes).
@@ -14,7 +15,7 @@ function md(src) {
   while (i < L.length) {
     const l = L[i];
     if (!l.trim() || /^---+$/.test(l)) { i++; continue; }
-    if (/^#{2,4} /.test(l)) { out += `<h3>${inl(l.replace(/^#+ /, ''))}</h3>`; i++; continue; }
+    if (/^#{2,4} /.test(l)) { const h = /^## /.test(l) ? 'h2' : 'h3'; out += `<${h}>${inl(l.replace(/^#+ /, ''))}</${h}>`; i++; continue; }
     if (l[0] === '|') {
       const t = []; while (i < L.length && L[i][0] === '|') t.push(cells(L[i++]));
       const h = t[0], many = h.length > 2;
@@ -24,7 +25,7 @@ function md(src) {
     if (l[0] === '>') {
       const q = []; while (i < L.length && L[i][0] === '>') q.push(L[i++].replace(/^> ?/, ''));
       const body = q.join('\n'), tip = /💡/.test(body);
-      out += tip ? `<div class="tip">${md(body)}</div>` : `<blockquote>${md(body)}</blockquote>`;
+      out += tip ? `<div class="tip">${md(body).replace(/ ([①-⑨]) /g, '<br>$1 ')}</div>` : `<blockquote>${md(body)}</blockquote>`;
       continue;
     }
     if (isList(l)) {
@@ -160,8 +161,8 @@ function omr(d, key) {
 function quiz(d, p, q) {
   const v = get(d, `a${p}_${q.n}`), sh = p === 5 ? shown(d, q.n) : !!v, long = Object.values(q.o).some(x => x.length > 30), f = get(d, `f_${q.n}`);
   return `<div class="quiz" id="q${p}_${q.n}"><div class="t"><b>${p === 6 ? `(${q.n})` : q.n + '.'}</b><span>${q.q ? inl(q.q) : '빈칸에 알맞은 것을 고르세요.'}</span>${p === 5 ? `<button class="flag" data-flag="${q.n}" aria-pressed="${!!f}" aria-label="${q.n}번 헷갈림 표시" title="헷갈리는 문제로 표시">${f ? '▲' : '△'}</button>` : ''}</div>
-<div class="opts ${long ? 'long' : ''}">${Object.entries(q.o).map(([k, t]) => `<button id="o${p}_${q.n}${k}" data-pick="${p}_${q.n}_${k}" aria-pressed="${v === k}" ${sh ? 'disabled' : ''} class="${sh && k === q.a ? 'key' : sh && v === k ? 'bad' : ''}"><em>${k}</em>${inl(t)}</button>`).join('')}</div>
-${sh ? `<div class="ans" role="status"><p class="verdict">${v === q.a ? '정답입니다' : v ? `오답입니다. 정답은 (${q.a})` : `풀지 않았습니다. 정답은 (${q.a})`}</p>${md(q.e)}</div>` : ''}</div>`;
+<div class="opts ${long ? 'long' : ''}">${Object.entries(q.o).map(([k, t]) => `<button id="o${p}_${q.n}${k}" data-pick="${p}_${q.n}_${k}" aria-pressed="${v === k}" ${sh ? 'disabled' : ''} class="${sh && k === q.a ? 'key' : sh && v === k ? 'bad' : ''}"><em>${k}</em><span>${inl(t)}</span>${sh && k === q.a ? '<i>✓</i>' : sh && v === k ? '<i>✗</i>' : ''}</button>`).join('')}</div>
+${sh ? `<div class="ans ${v === q.a ? 'good' : 'wrong'}" role="status"><p class="verdict">${v === q.a ? '정답입니다' : v ? `오답입니다. 정답은 (${q.a})` : `풀지 않았습니다. 정답은 (${q.a})`}</p>${md(q.e)}</div>` : ''}</div>`;
 }
 function exercise(d, k, groups) {
   return groups.map((g, gi) => `${g.title ? `<h3>${esc(g.title)}</h3>` : ''}${g.top ? md(g.top) : ''}${md(g.pre)}<ol class="ex">${g.items.map((it, i) => item(d, k, gi, i, it, g.answers[i])).join('')}</ol>${g.note?.trim() ? `<div class="notes">${md(g.note)}</div>` : ''}`).join('');
@@ -237,7 +238,7 @@ function deckView(d, tab, L) {
 }
 function pair(d, q, a, n) {
   const m = q.match(/\((.+?) \/ (.+?)\)/), right = a.match(/^\*\*(.+?)\*\*/)[1], v = get(d, 'p_' + n);
-  return `<div class="quiz" id="p${n}"><div class="t"><b>${n}.</b><span lang="en">${inl(q.replace(m[0], '______'))}</span></div><div class="opts">${[m[1], m[2]].map(o => `<button id="p${n}${esc(o).replace(/ /g, '-')}" data-pair="${n}:${esc(o)}" aria-pressed="${v === o}" ${v ? 'disabled' : ''} class="${v && o === right ? 'key' : v === o ? 'bad' : ''}">${esc(o)}</button>`).join('')}</div>${v ? `<div class="ans" role="status"><p class="verdict">${v === right ? '정답입니다' : `오답입니다. 정답은 ${esc(right)}`}</p>${md(a.replace(/^.+? — /, ''))}</div>` : ''}</div>`;
+  return `<div class="quiz" id="p${n}"><div class="t"><b>${n}.</b><span lang="en">${inl(q.replace(m[0], '______'))}</span></div><div class="opts">${[m[1], m[2]].map(o => `<button id="p${n}${esc(o).replace(/ /g, '-')}" data-pair="${n}:${esc(o)}" aria-pressed="${v === o}" ${v ? 'disabled' : ''} class="${v && o === right ? 'key' : v === o ? 'bad' : ''}">${esc(o)}${v && o === right ? '<i>✓</i>' : v === o ? '<i>✗</i>' : ''}</button>`).join('')}</div>${v ? `<div class="ans ${v === right ? 'good' : 'wrong'}" role="status"><p class="verdict">${v === right ? '정답입니다' : `오답입니다. 정답은 ${esc(right)}`}</p>${md(a.replace(/^.+? — /, ''))}</div>` : ''}</div>`;
 }
 let C = null;   // flash-card session: {d, all, list, i, back}
 function startCards(d, all, everything) {
@@ -265,6 +266,16 @@ async function review() {
   view.innerHTML = `<div class="w step">${list.map((y, i) => { const d = y.x.id; return `<details data-day="${d}" ${i ? '' : 'open'}><summary><b>${nm(d)}. ${esc(y.x.title)}</b> <span>${y.ns.length}문제</span></summary><div class="tools"><button data-again="${d}">틀린 문제 다시 풀기</button></div><div class="read">${y.ns.map(n => quiz(d, 5, Ls[i].q5[n - 1]).replaceAll('id="', `id="${d}`)).join('')}</div></details>`; }).join('')}</div>`;
 }
 
+// Break a long explanation into short paragraphs at sentence ends, never inside a tag or a parenthesis.
+const airy = html => html.replace(/<p>((?:(?!<\/p>)[\s\S])+)<\/p>/g, (m, t) => {
+  if (t.replace(/<[^>]+>/g, '').length < 200) return m;
+  const out = ['']; const even = s => (s.match(/<[a-z]/g) || []).length === (s.match(/<\/|<br/g) || []).length && (s.match(/\(/g) || []).length === (s.match(/\)/g) || []).length;
+  for (const s of t.trim().split(/(?<=[.?!]) /)) {
+    const c = out.at(-1), n = c.replace(/<[^>]+>/g, '').length;
+    if (c && even(c) && (n > 110 || /^(첫째|둘째|셋째|넷째|다행히|마지막으로)/.test(s))) out.push(s); else out[out.length - 1] = c ? c + ' ' + s : s;
+  }
+  return out.map(x => `<p>${x}</p>`).join('');
+});
 // ---------- step 1: tap a choice (or the word itself when the task is to find the verb) ----------
 const word = w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
 function diagData(L, i) {
@@ -284,7 +295,7 @@ function diagTop(d, L) {
 }
 const FN = {
   1: (d, L) => `${md(L[1][0].pre)}<div class="tools" id="dtop">${diagTop(d, L)}</div><ol class="ex">${L[1][0].items.map((_, i) => diag(d, L, i)).join('')}</ol><div class="notes">${md(L[1][0].note)}</div>`,
-  2: (d, L) => { const h = md(L[2]).replace(/<h3>/g, () => '<h3 data-h>'); return `<div class="tools"><button data-mask aria-pressed="false">해석 가리기</button></div><div class="toc" aria-label="이론 목차"></div><div class="read" id="theory">${h}</div>`; },
+  2: (d, L) => { const h = airy(md(L[2]).replace(/<(h[23])>/g, '<$1 data-h>')); return `<details class="tocbox"><summary><b>목차</b></summary><div class="toc"></div></details><div class="tools"><button data-mask aria-pressed="false">해석 가리기</button></div><div class="read" id="theory">${h}</div>`; },
   3: (d, L) => exercise(d, 3, L[3]),
   4: (d, L) => `<div id="p5top">${p5top(d, L)}</div><div class="two"><div id="qs">${L.q5.map(q => quiz(d, 5, q)).join('')}</div><aside>${omr(d, X[d].key5)}</aside></div>`,
   5: (d, L) => L.p6.map((p, i) => `<div id="ps${i}">${passage(d, p)}</div>`).join(''),
@@ -295,7 +306,7 @@ const FN = {
 };
 function passage(d, p) {
   const all = p.qs.every(q => get(d, 'a6_' + q.n));
-  const text = md(p.text).replace(/<b>\((\d)\)<\/b>(?: ______)?/g, (m, n) => { const q = p.qs.find(x => x.n === +n), v = get(d, 'a6_' + n); return v ? `<mark>${inl(q.o[q.a])}</mark>` : `<b>(${n})</b> ______`; });
+  const text = md(p.text).replaceAll(BL, '______').replace(/<b>\((\d)\)<\/b>(?: ______)?/g, (m, n) => { const q = p.qs.find(x => x.n === +n), v = get(d, 'a6_' + n); return v ? `<mark>${inl(q.o[q.a])}</mark>` : `<span class="gap">(${n})</span>`; });
   return `<h3>${esc(p.title)}</h3><div class="pass" lang="en">${text}</div>${p.qs.map(q => quiz(d, 6, q)).join('')}${all ? `<div class="ans">${md('**지문 해석**\n\n' + p.tr)}</div>` : '<p style="color:var(--soft)">네 문제를 모두 풀면 지문 해석이 나옵니다.</p>'}`;
 }
 function p5top(d, L) {
@@ -313,7 +324,7 @@ function dayView(d, k, L) {
   const x = X[d];
   head.innerHTML = `<div class="dayhead"><h1>${nm(d)}. ${esc(x.title)}</h1><p>${esc(x.desc)}</p></div>`;
   view.innerHTML = `<nav class="steps" aria-label="학습 단계"><div class="w">${[1, 2, 3, 4, 5, 6, 7, 8].map(i => `<a href="#${d}-${i}" class="${get(d, 'done_' + i) ? 'done' : ''}" ${i === k ? 'aria-current="step"' : ''}>${SHORT[i]}</a>`).join('')}</div></nav><div class="w step"><div class="lead"><h2>${esc(k === 2 ? '핵심 이론과 심화 이론' : L.names[k])}</h2><span>약 ${MIN[k]}분</span></div>${FN[k](d, L)}<div class="end"><button class="main" data-done>${k < 8 ? `완료하고 다음 단계: ${SHORT[k + 1]}` : '오늘 학습 완료'}</button>${get(d, 'done_' + k) ? '<button data-undone>완료 표시 지우기</button>' : ''}</div></div>`;
-  if (k === 2) view.querySelector('.toc').innerHTML = [...view.querySelectorAll('[data-h]')].map((h, i) => { h.id = 'h' + i; return `<button data-jump="h${i}">${esc(h.textContent.replace(/ \(Common.*/, ''))}</button>`; }).join('');
+  if (k === 2) view.querySelector('.toc').innerHTML = [...view.querySelectorAll('[data-h]')].map((h, i) => { h.id = 'h' + i; return `<button class="${h.tagName}" data-jump="h${i}">${esc(h.textContent.replace(/ \(Common.*/, ''))}</button>`; }).join('');
   const nav = view.querySelector('.steps div'), a = nav.querySelector('[aria-current]'); nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2;
   tick();
 }
