@@ -173,7 +173,7 @@ function item(d, k, gi, i, it, ans) {
 }
 
 // ---------- views ----------
-const cache = {}; const lesson = d => cache[d] ??= fetch(`lessons/${d}.txt`).then(r => { if (!r.ok) throw r.status; return r.text(); }).then(X[d] ? parse : parseWords).catch(e => { delete cache[d]; throw e; });
+const cache = {}; const lesson = d => cache[d] ??= fetch(`data/${d}.txt`).then(r => { if (!r.ok) throw r.status; return r.text(); }).then(X[d] ? parse : parseWords).catch(e => { delete cache[d]; throw e; });
 const MIN = [0, 10, 45, 25, 40, 15, 15, 20, 10], SHORT = ['', '진단', '이론', '분석', 'Part 5', 'Part 6', '빈칸·오류', '영작', '어휘'];
 const doneN = d => [1, 2, 3, 4, 5, 6, 7, 8].filter(k => get(d, 'done_' + k)).length;
 const open = () => LS.filter(x => x.key5);
@@ -380,7 +380,7 @@ document.addEventListener('input', e => {
 addEventListener('hashchange', () => route());
 
 async function boot() {
-  try { LS = await fetch('lessons.json').then(r => { if (!r.ok) throw r.status; return r.json(); }); X = Object.fromEntries(LS.map(x => [x.id, x])); route(); connect().catch(() => say('이 브라우저에만 저장됨')); }
+  try { LS = await fetch('data/lessons.json').then(r => { if (!r.ok) throw r.status; return r.json(); }); X = Object.fromEntries(LS.map(x => [x.id, x])); route(); connect().catch(() => say('이 브라우저에만 저장됨')); }
   catch (e) { console.error(e); view.innerHTML = '<div class="w step"><h2>레슨 목록을 불러오지 못했습니다</h2><button data-retry>다시 시도</button></div>'; }
 }
 boot();

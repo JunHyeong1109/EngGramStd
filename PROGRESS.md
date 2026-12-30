@@ -13,7 +13,7 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
 ## Conventions
 - **Branch naming:** each cycle 2 lesson is pushed to its own branch named `Adv-DayNN`, with a two-digit, zero-padded day number so branches sort in order (e.g. `Adv-Day01`, `Adv-Day02`, ...) instead of the default session branch. The `DayNN` branches (`Day01`–`Day45`) hold cycle 1 lessons and must not be overwritten.
 - **Lesson file:** `lessons/advanced/day-NN.md` (two-digit day number).
-- **Branch scope:** each branch starts from `main` and contains only that day's lesson file (not previous days' files).
+- **Branch scope:** each branch starts from `main` and adds only that day's lesson file (not previous days' files). The site files inherited from `main` stay unchanged on it.
 - **Difficulty:** advanced throughout, aimed at difficult TOEIC Part 5/6 items. Do not re-teach the basics from cycle 1; focus on exceptions, traps and distinctions between similar structures.
 - **README index:** after each lesson, add a row for it to the 고급 과정 table in `README.md` on `main`, linking to the lesson file on its branch.
 - **Lesson length (user request, 2026-12-26):** every advanced lesson (Day 1 included) holds about **3 hours** of study on that day's curriculum topic. Keep the curriculum below unchanged and go deeper within the topic. This takes precedence over any smaller example or practice counts in the scheduled prompt. Use `lessons/advanced/day-02.md` on `Adv-Day02` as the template:
@@ -26,6 +26,12 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
   7. sentence combining (4) and Korean-to-English writing (6)
   8. vocabulary (30 words with collocations) and a review checklist
   Check that every item has exactly one correct answer, or note accepted alternatives.
+- **Study site (user request, 2026-12-30):** https://junhyeong1109.github.io/EngGramStd/ is where the user studies, so a lesson is finished only when it is on the site. The site is served by GitHub Pages from the root of `main`: `index.html`, `app.js`, and the lesson data in `data/`. After pushing the lesson branch and updating this file and `README.md`:
+  1. On `main`, run `git fetch origin --prune`, then `python3 scripts/build_site.py`. It copies every lesson into `data/` and rebuilds `data/lessons.json`.
+  2. Check that `data/adv-NN.txt` exists and that the `adv-NN` entry in `data/lessons.json` has `key5` and `key6`.
+  3. Commit the changed `data/` files to `main` and push. Do not change `index.html` or `app.js`, and do not edit files in `data/` by hand.
+  4. If the script fails, fix the lesson where its format differs from `Adv-Day02`, push the branch again and rerun. If it still fails, leave `data/` as it was and report why.
+  5. In the closing message, say whether the site was updated.
 - **Cycle 1 lessons:** `Day01`–`Day45` were expanded to the same three-hour format on 2026-12-26 at the user's request. They need no further generation.
 - **Language:** lesson explanations (topic intro, grammar notes) are written in Korean (한글). Example sentences stay in English with Korean translations. In all advanced lessons, **every** English example sentence needs a Korean translation, including those in tables, tips and practice items. For practice items, put the translation inside the collapsed answer block so it does not give the answer away.
 - **This file (`PROGRESS.md` on `main`):** kept up to date after every day's lesson so a fresh session — regardless of which branch it's assigned — can find the current progress from `main`.

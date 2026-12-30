@@ -1,7 +1,7 @@
-"""docs/ 학습 페이지의 레슨 데이터를 만든다.
+"""학습 사이트(index.html, app.js)의 레슨 데이터를 만든다.
 
-각 레슨 브랜치(DayNN, Adv-DayNN)와 단어장 브랜치의 파일을 docs/lessons/에 복사하고,
-PROGRESS.md의 주제와 레슨의 정답을 모아 docs/lessons.json을 만든다.
+각 레슨 브랜치(DayNN, Adv-DayNN)와 단어장 브랜치의 파일을 data/에 복사하고,
+PROGRESS.md의 주제와 레슨의 정답을 모아 data/lessons.json을 만든다.
 새 레슨을 올리고 PROGRESS.md를 갱신한 뒤 실행한다:
 
     git fetch origin --prune
@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "lessons"
+OUT = ROOT / "data"
 
 
 def show(ref, path):
@@ -77,7 +77,7 @@ def main():
         (OUT / f"{name}.txt").write_text(text, encoding="utf-8")
 
     rows = ",\n".join(json.dumps(x, ensure_ascii=False) for x in lessons)
-    (ROOT / "docs" / "lessons.json").write_text(f"[\n{rows}\n]\n", encoding="utf-8")
+    (OUT / "lessons.json").write_text(f"[\n{rows}\n]\n", encoding="utf-8")
     print(f"레슨 {sum('key5' in x for x in lessons)}개, 단어장 2개")
 
 
