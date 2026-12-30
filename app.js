@@ -188,13 +188,12 @@ function current() {
   const x = open().filter(t).sort((a, b) => t(b) - t(a))[0]; if (!x) return X['basic-01'];
   const y = LS[LS.indexOf(x) + 1]; return doneN(x.id) === 8 && y?.key5 && y.id[0] === x.id[0] ? y : x;
 }
-const known = d => Object.keys(ST[d] || {}).filter(k => /^k_/.test(k) && get(d, k)).length;
-const row = (href, n, t, desc, s, p) => `<a href="#${href}"><span class="n">${n}</span><div><b>${esc(t)}</b><span>${esc(desc)}</span></div><div><span>${s}</span><div class="bar"><i style="width:${p * 100}%"></i></div></div></a>`;
+const row = (href, n, t, desc, s, p) => `<a href="#${href}"><span class="n">${n}</span><div><b>${esc(t)}</b><span>${esc(desc)}</span></div><div><span>${s}</span>${p === undefined ? '' : `<div class="bar"><i style="width:${p * 100}%"></i></div>`}</div></a>`;
 function lessonRow(x) { const d = x.id, s = score(d, 5, x.key5), c = doneN(d); return row(d, x.n, x.title, x.desc, `${c === 8 ? '완료' : `${c}/8단계`}${s.done && !testing(d) ? `, Part 5 ${s.ok}/${s.done}` : ''}`, c / 8); }
 function home() {
   const x = current(), d = x.id, fresh = !ST[d], o = open(), B = o.filter(y => y.id[0] === 'b'), A = o.filter(y => y.id[0] === 'a'), fin = L => L.filter(y => doneN(y.id) === 8).length;
   head.innerHTML = `<div class="hero"><div><h1>영문법 학습장</h1><p style="margin-top:14px"><b>${nm(d)}. ${esc(x.title)}</b></p><p>${esc(x.desc)}</p><a class="btn" href="#${d}-${nextStep(d)}">${fresh ? '공부 시작하기' : '이어서 공부하기'}</a></div>${omr(d, x.key5)}</div>`;
-  const w = Object.entries(DECK).map(([k, v]) => row(k, v.n, v.t, v.d, `${known(k)}/${v.n} 외움`, known(k) / v.n)).join('');
+  const w = Object.entries(DECK).map(([k, v]) => row(k, v.n, v.t, v.d, `${v.n}개 단어`)).join('');
   view.innerHTML = `<section class="pad"><div class="w"><h2>무엇을 공부할까요?</h2><div class="days">${row('basic', 45, '기본 과정', '품사부터 전치사 + 동명사까지 45일 동안 기초 문법을 다집니다.', `${fin(B)}/${B.length}일 완료`, fin(B) / B.length)}${row('adv', A.length, '고급 과정', `고난도 TOEIC 문법을 다룹니다. 최신 레슨은 Day ${A.at(-1).n} ${A.at(-1).title}입니다.`, `${fin(A)}/${A.length}일 완료`, fin(A) / A.length)}${w}</div></div></section>`;
 }
 function course(c) {
@@ -204,7 +203,7 @@ function course(c) {
 }
 
 // ---------- verb lists ----------
-const DECK = { verbs: { n: 116, t: '자동사·타동사 단어장', d: '전치사를 붙이는 동사와 붙이지 않는 동사를 유형별로 외웁니다.' }, irregular: { n: 118, t: '불규칙 동사 단어장', d: '과거형과 과거분사를 직접 쓰면서 외웁니다.' } };
+const DECK = { verbs: { n: 116, t: '자동사·타동사 단어장', d: '전치사를 붙이는 동사와 붙이지 않는 동사를 유형별로 외웁니다.' }, irregular: { n: 118, t: '불규칙 동사 단어장', d: '과거형과 과거분사를 유형별로 외웁니다.' } };
 function parseWords(text) {
   const W = [], notes = []; let quiz = null, intro = '';
   for (const s of text.split(/^## /m).slice(1)) {
@@ -224,7 +223,7 @@ function parseWords(text) {
   return { W, notes: notes.join('\n\n'), quiz };
 }
 const TAB = { '': '단어', cards: '카드', quiz: '확인 문제', notes: '정리' };
-const wordRow = (d, v) => { const k = get(d, 'k_' + v.n); return `<div class="${k ? 'know' : ''}" data-s="${esc((v.w + ' ' + v.m).toLowerCase())}"><b lang="en">${esc(v.w)}</b><button data-know="${v.n}" aria-pressed="${!!k}">${k ? '외웠음' : '외우기'}</button><div class="m"><p>${v.f?.length ? `<strong>${v.f.map(x => inl(x[1])).join(' – ')}</strong> ` : ''}${inl(v.m)}</p>${v.p ? `<small>${inl(v.p)}</small>` : ''}${(v.ex || []).map(x => `<small>${x[0] ? `<b class="kind">${esc(x[0])}</b> ` : ''}<span lang="en">${inl(x[1])}</span><br>${inl(x[2])}</small>`).join('<br>')}</div></div>`; };
+const wordRow = v => `<div data-s="${esc((v.w + ' ' + v.m).toLowerCase())}"><b lang="en">${esc(v.w)}</b><div class="m"><p>${v.f?.length ? `<strong>${v.f.map(x => inl(x[1])).join(' – ')}</strong> ` : ''}${inl(v.m)}</p>${v.p ? `<small>${inl(v.p)}</small>` : ''}${(v.ex || []).map(x => `<small>${x[0] ? `<b class="kind">${esc(x[0])}</b> ` : ''}<span lang="en">${inl(x[1])}</span><br>${inl(x[2])}</small>`).join('<br>')}</div></div>`;
 function deckView(d, tab, L) {
   head.innerHTML = `<div class="dayhead"><h1>${DECK[d].t}</h1><p>${DECK[d].d}</p></div>`;
   const nav = `<nav class="steps" aria-label="단어장 메뉴"><div class="w">${Object.entries(TAB).map(([k, t]) => `<a href="#${d}${k && '-' + k}" ${k === tab ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</div></nav>`;
@@ -232,7 +231,7 @@ function deckView(d, tab, L) {
   if (tab === 'cards') b = '<div id="cards"></div>';
   else if (tab === 'notes') b = `<div class="read">${md(L.notes)}</div>`;
   else if (tab === 'quiz') b = `<p>괄호 안에서 알맞은 것을 고르세요.</p><div class="read">${L.quiz.q.map((q, i) => pair(d, q, L.quiz.a[i], i + 1)).join('')}</div><div class="tools"><button data-clearpairs>처음부터 다시</button></div>`;
-  else b = `<input id="find" type="search" aria-label="단어 찾기" placeholder="단어나 뜻으로 찾기" style="max-width:420px"><div class="tools"><button data-vmask aria-pressed="false">뜻 가리기</button><button data-vonly aria-pressed="false">외운 단어 숨기기</button><span id="cnt">${known(d)}/${L.W.length} 외움</span></div><div id="voc">${[...new Set(L.W.map(v => v.g))].map(g => `<div class="grp"><h3>${inl(g)}</h3><div class="voc">${L.W.filter(v => v.g === g).map(v => wordRow(d, v)).join('')}</div></div>`).join('')}</div>`;
+  else b = `<input id="find" type="search" aria-label="단어 찾기" placeholder="단어나 뜻으로 찾기" style="max-width:420px"><div class="tools"><button data-vmask aria-pressed="false">뜻 가리기</button></div><div id="voc">${[...new Set(L.W.map(v => v.g))].map(g => `<div class="grp"><h3>${inl(g)}</h3><div class="voc">${L.W.filter(v => v.g === g).map(v => wordRow(v)).join('')}</div></div>`).join('')}</div>`;
   view.innerHTML = nav + `<div class="w step">${b}</div>`;
   if (tab === 'cards') startCards(d, L.W);
 }
@@ -240,21 +239,35 @@ function pair(d, q, a, n) {
   const m = q.match(/\((.+?) \/ (.+?)\)/), right = a.match(/^\*\*(.+?)\*\*/)[1], v = get(d, 'p_' + n);
   return `<div class="quiz" id="p${n}"><div class="t"><b>${n}.</b><span lang="en">${inl(q.replace(m[0], '______'))}</span></div><div class="opts">${[m[1], m[2]].map(o => `<button id="p${n}${esc(o).replace(/ /g, '-')}" data-pair="${n}:${esc(o)}" aria-pressed="${v === o}" ${v ? 'disabled' : ''} class="${v && o === right ? 'key' : v === o ? 'bad' : ''}">${esc(o)}${v && o === right ? '<i>✓</i>' : v === o ? '<i>✗</i>' : ''}</button>`).join('')}</div>${v ? `<div class="ans ${v === right ? 'good' : 'wrong'}" role="status"><p class="verdict">${v === right ? '정답입니다' : `오답입니다. 정답은 ${esc(right)}`}</p>${md(a.replace(/^.+? — /, ''))}</div>` : ''}</div>`;
 }
-let C = null;   // flash-card session: {d, all, list, i, back}
-function startCards(d, all, everything) {
-  const list = all.filter(v => everything || !get(d, 'k_' + v.n));
+let C = null;   // flash-card session: {d, all, list, i, back, typed, ok}
+let MODE = 'see'; try { if (localStorage.getItem('grammar-card-mode') === 'type') MODE = 'type'; } catch {}
+function startCards(d, all) {
+  const list = [...all];
   for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
-  C = { d, all, list, i: 0, back: false, typed: null }; card();
+  C = { d, all, list, i: 0, back: false, typed: null, ok: 0 }; card(false);
 }
-function card() {
-  const el = $('#cards'); if (!el) return; const { d, list, i, back, typed } = C, v = list[i];
-  if (!v) { el.innerHTML = `<div class="card"><h3>${list.length ? '카드를 모두 봤습니다' : '모든 단어를 외웠습니다'}</h3><p>${known(d)}/${C.all.length}개를 외웠습니다.</p><div class="self"><button class="main" data-cards="left">못 외운 단어만 다시</button><button data-cards="all">전체 다시</button></div></div>`; return; }
-  const write = d === 'irregular', ok = k => v.f[k][1].split('/').map(x => x.trim()).includes((typed?.[k] || '').trim().toLowerCase());
-  const front = write ? `<p>${inl(v.m)}</p>` : '';
-  const forms = v.f?.length ? (write && typed?.some(Boolean) ? [0, 1].map(k => `<p>${esc(v.f[k][0])}: <strong>${esc(v.f[k][1])}</strong> ${ok(k) ? '맞았습니다' : `<br><span class="so">쓴 답: ${esc(typed[k] || '없음')}</span>`}</p>`).join('') : `<p><strong>${v.f.map(x => inl(x[1])).join(' – ')}</strong></p>`) : '';
-  el.innerHTML = `<p>${i + 1} / ${list.length}</p><div class="card"><div class="big" lang="en">${esc(v.w)}</div>${front}${back ? `<div role="status">${forms}${write ? '' : `<p>${inl(v.m)}</p>`}${v.ex ? v.ex.map(x => `<p>${x[0] ? `<b class="kind">${esc(x[0])}</b> ` : ''}<span lang="en">${inl(x[1])}</span><br><span class="so">${inl(x[2])}</span></p>`).join('') : `<p class="so">${inl(v.p || '')}</p>`}</div><div class="self"><button class="main" data-card="1">외웠어요</button><button data-card="0">다시 볼게요</button></div>`
-    : `${write ? `<form id="wf"><label>과거<input id="w0" autocomplete="off" autocapitalize="off" spellcheck="false"></label><label>과거분사<input id="w1" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="main">확인하기</button></form>` : '<button class="main" data-turn>뜻 보기</button>'}`}</div>`;
-  (back ? $('[data-card="1"]') : $('#w0') || $('[data-turn]'))?.focus({ preventScroll: true });
+const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’`]/g, "'").replace(/[-\s]+/g, ' ').trim();
+// What has to be typed: both past forms for irregular verbs, the word itself everywhere else.
+const asks = (d, v) => d === 'irregular' ? v.f.map(x => ({ l: x[0], a: x[1] })) : [{ l: '영어 단어', a: v.w }];
+const right = (x, s) => x.a.split('/').map(norm).includes(norm(s));
+function clue(v) {
+  if (v.ex) return `<p><span lang="en">${inl(v.ex[0][1].replace(/\*\*.+?\*\*/g, '______'))}</span><br><span class="so">${inl(v.ex[0][2])}</span></p>`;
+  const i = v.p.toLowerCase().indexOf(v.w.toLowerCase());
+  return `<p class="so">${i < 0 ? inl(v.p.match(/\((.+)\)$/)?.[1] || '') : inl(v.p.slice(0, i) + '______' + v.p.slice(i + v.w.length))}</p>`;
+}
+function card(focus = true) {
+  const el = $('#cards'); if (!el) return; const { d, list, i, back, typed } = C, v = list[i], irr = d === 'irregular', type = MODE === 'type';
+  const modes = `<div class="tools" role="group" aria-label="카드 방식"><button data-mode="see" aria-pressed="${!type}">눈으로 풀기</button><button data-mode="type" aria-pressed="${type}">입력하기</button></div>`;
+  if (!v) { el.innerHTML = `${modes}<div class="card"><h3>카드를 모두 봤습니다</h3>${type ? `<p>${list.length}개 중 ${C.ok}개를 맞혔습니다.</p>` : ''}<button class="main" data-cards>처음부터 다시</button></div>`; return; }
+  const q = asks(d, v), forms = v.f?.length ? `<p><strong>${v.f.map(x => inl(x[1])).join(' – ')}</strong></p>` : '';
+  const ex = v.ex ? v.ex.map(x => `<p>${x[0] ? `<b class="kind">${esc(x[0])}</b> ` : ''}<span lang="en">${inl(x[1])}</span><br><span class="so">${inl(x[2])}</span></p>`).join('') : `<p class="so">${inl(v.p || '')}</p>`;
+  const word = `<div class="big" lang="en">${esc(v.w)}</div>`, next = `<button class="main" data-next>다음 단어</button>`;
+  let b;
+  if (!type) b = word + (back ? `<div role="status">${forms}<p>${inl(v.m)}</p>${ex}</div>${next}` : '<button class="main" data-turn>뜻 보기</button>');
+  else if (back) b = `${word}<div role="status">${q.map((x, k) => { const g = right(x, typed[k]); return `<div class="ans ${g ? 'good' : 'wrong'}"><p class="verdict">${irr ? esc(x.l) + ': ' : ''}${g ? '정답입니다' : `오답입니다. 정답은 ${esc(x.a)}`}</p>${g ? '' : `<p>입력한 답: ${esc(typed[k].trim() || '없음')}</p>`}</div>`; }).join('')}${irr ? '' : forms}<p>${inl(v.m)}</p>${ex}</div>${next}`;
+  else b = `${irr ? `${word}<p>${inl(v.m)}</p>` : `<div class="big ko">${inl(v.m)}</div>${clue(v)}<p class="so">첫 글자는 <b lang="en">${esc(v.w[0])}</b>입니다. 원형으로 입력하세요.</p>`}<form id="wf" class="${irr ? '' : 'one'}">${q.map((x, k) => `<label>${esc(x.l)}<input id="w${k}" lang="en" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>`).join('')}<button class="main">확인하기</button></form>`;
+  el.innerHTML = `${modes}<p>${i + 1} / ${list.length}${type ? ` (맞힌 단어 ${C.ok}개)` : ''}</p><div class="card">${b}</div>`;
+  if (focus) { const f = $('[data-next], #w0, [data-turn]'); f?.focus({ preventScroll: true }); f?.scrollIntoView({ block: 'nearest' }); }
 }
 
 async function review() {
@@ -301,7 +314,7 @@ const FN = {
   5: (d, L) => L.p6.map((p, i) => `<div id="ps${i}">${passage(d, p)}</div>`).join(''),
   6: (d, L) => exercise(d, 6, L[6]),
   7: (d, L) => exercise(d, 7, L[7]),
-  8: (d, L) => `<div class="tools"><button data-vmask aria-pressed="false">뜻 가리기</button><button data-vonly aria-pressed="false">외운 단어 숨기기</button><button data-cards="left">카드로 외우기</button></div><div id="cards"></div><div id="voc"><div class="voc">${L.voc.map(v => wordRow(d, v)).join('')}</div></div>
+  8: (d, L) => `<div class="tools"><button data-vmask aria-pressed="false">뜻 가리기</button><button data-cards>카드로 외우기</button></div><div id="cards"></div><div id="voc"><div class="voc">${L.voc.map(v => wordRow(v)).join('')}</div></div>
 <h3>마무리 점검</h3><p>책을 덮고 답할 수 있는지 확인하세요. 막히는 항목은 해당 이론을 다시 읽습니다.</p><div class="chk">${L.chk.map((c, i) => `<label><input type="checkbox" id="c${i}" data-chk="${i}" ${get(d, 'c_' + i) ? 'checked' : ''}><span>${inl(c)}</span></label>`).join('')}</div><div style="margin-top:20px">${md(L.after)}</div>`,
 };
 function passage(d, p) {
@@ -388,14 +401,15 @@ document.addEventListener('click', e => {
     const g = L[st][gi]; swap('#i' + id, item(d, st, gi, i - 1, g.items[i - 1], g.answers[i - 1]), s.self ? `[data-self="${s.self}"]` : `[data-rev="${id}"]`);
   } else if (s.jump) $('#' + s.jump).scrollIntoView();
   else if ('turn' in s) { C.back = true; card(); }
-  else if (s.card) { const v = C.list[C.i]; if ((s.card === '1') !== !!get(d, 'k_' + v.n)) put(d, 'k_' + v.n, s.card === '1' ? 1 : null); const o = $(`[data-know="${v.n}"]`); if (o) { const on = s.card === '1'; o.setAttribute('aria-pressed', on); o.textContent = on ? '외웠음' : '외우기'; o.parentNode.classList.toggle('know', on); } C.i++; C.back = false; C.typed = null; card(); }
-  else if (s.cards) startCards(d, L.voc || L.W, s.cards === 'all');
+  else if ('next' in s) { C.i++; C.back = false; C.typed = null; card(); }
+  else if (s.mode) { MODE = s.mode; try { localStorage.setItem('grammar-card-mode', MODE); } catch {} C.back = false; C.typed = null; card(); }
+  else if ('cards' in s) startCards(d, L.voc || L.W);
   else if (s.pair) { const i = s.pair.indexOf(':'), n = +s.pair.slice(0, i); put(d, 'p_' + n, s.pair.slice(i + 1)); swap('#p' + n, pair(d, L.quiz.q[n - 1], L.quiz.a[n - 1], n)); }
   else if ('clearpairs' in s) { if (sure(b)) { L.quiz.q.forEach((q, i) => put(d, 'p_' + (i + 1), null)); route(); } }
-  else if ('mask' in s || 'vmask' in s || 'vonly' in s) {
-    const el = $('mask' in s ? '#theory' : '#voc'), c = 'mask' in s ? 'hide' : 'vmask' in s ? 'mask' : 'only', on = el.classList.toggle(c);
+  else if ('mask' in s || 'vmask' in s) {
+    const el = $('mask' in s ? '#theory' : '#voc'), c = 'mask' in s ? 'hide' : 'mask', on = el.classList.toggle(c);
     b.setAttribute('aria-pressed', on); el.querySelectorAll('.show').forEach(x => x.classList.remove('show'));
-  } else if (s.know) { const on = !get(d, 'k_' + s.know); put(d, 'k_' + s.know, on ? 1 : null); b.setAttribute('aria-pressed', on); b.textContent = on ? '외웠음' : '외우기'; b.parentNode.classList.toggle('know', on); if ($('#cnt')) $('#cnt').textContent = `${known(d)}/${L.W.length} 외움`; }
+  }
   else if ('start' in s) { if (score(d, 5, X[d].key5).done && !sure(b)) return; clear5(d); put(d, 'start', Date.now()); route(false); }
   else if ('grade' in s) { put(d, 'end', Date.now()); route(); }
   else if ('reset' in s) { if (sure(b)) { clear5(d); route(false); } }
@@ -404,7 +418,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => { if (cur && 'text' in e.target.dataset) put(cur.d, e.target.id, e.target.value); });
 document.addEventListener('change', e => { if (cur && e.target.dataset.chk) put(cur.d, 'c_' + e.target.dataset.chk, e.target.checked ? 1 : null); });
-document.addEventListener('submit', e => { if (e.target.id === 'wf') { e.preventDefault(); C.typed = [$('#w0').value, $('#w1').value]; C.back = true; card(); } });
+document.addEventListener('submit', e => { if (e.target.id === 'wf') { e.preventDefault(); const q = asks(C.d, C.list[C.i]); C.typed = q.map((_, k) => $('#w' + k).value); if (q.every((x, k) => right(x, C.typed[k]))) C.ok++; C.back = true; card(); } });
 document.addEventListener('input', e => {
   if (e.target.id !== 'find') return; const q = e.target.value.trim().toLowerCase();
   document.querySelectorAll('#voc .grp').forEach(g => { let n = 0; g.querySelectorAll('[data-s]').forEach(r => { r.hidden = !r.dataset.s.includes(q); n += !r.hidden; }); g.hidden = !n; });
