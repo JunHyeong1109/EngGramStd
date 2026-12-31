@@ -15,6 +15,7 @@ Day 1-45 English Grammar Study
 | 04 | [4·5형식 동사와 수동태](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day04/lessons/advanced/day-04.md) | provide, make처럼 동사마다 다른 목적어·보어 구조와 수동태 뒤에 남는 말의 형태를 판별하는 법 |
 | 05 | [수 일치 심화](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day05/lessons/advanced/day-05.md) | 수식어구·도치·상관접속사 문장에서 동사의 수를 결정하는 단어를 찾아 단수·복수를 판별하는 법 |
 | 06 | [명사 심화](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day06/lessons/advanced/day-06.md) | safety regulations 같은 복합명사의 형태와 permit/permission, experience처럼 가산/불가산에 따라 달라지는 명사를 판별하는 법 |
+| 07 | [대명사 심화](https://github.com/JunHyeong1109/EngGramStd/blob/Adv-Day07/lessons/advanced/day-07.md) | 주어와 같은 대상인지, 바로 그것인지, 몇 개가 남았는지를 따져 재귀대명사·that/those·one/another/the other를 판별하는 법 |
 
 ## 📗 단어표
 

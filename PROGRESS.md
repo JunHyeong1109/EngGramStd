@@ -5,9 +5,9 @@ Cycle 1 (기본 과정, 45 days) is complete. **Cycle 2 (고급 과정, 45 days)
 Each scheduled run should read the **Last completed day** below (cycle 2 numbering) and generate the next day's lesson.
 
 - **Current cycle:** 2 — Advanced (고급)
-- **Last completed day:** 6
-- **Last run date:** 2026-12-31
-- **Next day to generate:** 7
+- **Last completed day:** 7
+- **Last run date:** 2027-01-01
+- **Next day to generate:** 8
 - **Stage:** Part 1 — 품사와 문장 성분 심화 (Days 1–9)
 
 ## Conventions
@@ -105,6 +105,7 @@ Each scheduled run should read the **Last completed day** below (cycle 2 numberi
 | 4 | 4·5형식 동사와 수동태 | provide, make처럼 동사마다 다른 목적어·보어 구조와 수동태 뒤에 남는 말의 형태를 판별하는 법 | `Adv-Day04` |
 | 5 | 수 일치 심화 | 수식어구·도치·상관접속사 문장에서 동사의 수를 결정하는 단어를 찾아 단수·복수를 판별하는 법 | `Adv-Day05` |
 | 6 | 명사 심화 | safety regulations 같은 복합명사의 형태와 permit/permission, experience처럼 가산/불가산에 따라 달라지는 명사를 판별하는 법 | `Adv-Day06` |
+| 7 | 대명사 심화 | 주어와 같은 대상인지, 바로 그것인지, 몇 개가 남았는지를 따져 재귀대명사·that/those·one/another/the other를 판별하는 법 | `Adv-Day07` |
 
 ## Cycle 1 Lesson Log (기본 과정, 완료 2026-09-17)
 | Day | 주제 | 설명 | Branch |
